@@ -1,0 +1,25 @@
+import spacy
+from spacy.tokens import DocBin
+
+# Загрузка модели spaCy
+nlp = spacy.load("en_core_web_sm")
+
+# Создание пустого объекта DocBin
+doc_bin = DocBin()
+
+# Тексты для токенизации
+texts = [
+    "Hello, world!",
+    "This is a sample sentence.",
+    "SpaCy is an awesome tool for NLP!",
+    "I love working with natural language processing.",
+]
+
+# Токенизация каждого текста и добавление его в DocBin
+for text in texts:
+    doc = nlp(text)
+    doc_bin.add(doc)
+
+# Сохранение DocBin в файл
+with open("processed_texts.spacy", "wb") as f:
+    f.write(doc_bin.to_bytes())
